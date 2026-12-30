@@ -3,6 +3,7 @@
 package main
 
 import (
+	"errors"
 	"os"
 	"syscall"
 )
@@ -16,3 +17,6 @@ func (a *App) swapAndRestart(exe, newPath string) error {
 	}
 	return syscall.Exec(exe, append([]string{exe}, restartArgs()...), os.Environ())
 }
+
+// continueAs is only needed for installing, which is only offered on Windows.
+func (a *App) continueAs(string) error { return errors.New("only supported on Windows") }

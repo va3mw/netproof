@@ -37,6 +37,7 @@ type uiState struct {
 	Recent     []Recent    `json:"recent"`
 	Latest     string      `json:"latest"`      // newer release available, if any
 	UpdState   string      `json:"updateState"` // progress of updating this computer
+	Setup      string      `json:"setup"`       // see installState
 	Test       TestState   `json:"test"`
 	Result     *Result     `json:"result"`
 	Incoming   *Incoming   `json:"incoming"`
@@ -66,7 +67,7 @@ func (a *App) startUI(port int) (string, error) {
 	})
 	mux.HandleFunc("/api/ping", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, appName) })
 	mux.HandleFunc("/api/state", func(w http.ResponseWriter, r *http.Request) {
-		st := uiState{App: appName, Version: appVersion, Host: a.hostName(), OS: runtime.GOOS,
+		st := uiState{App: appName, Version: appVersion, Host: a.hostName(), OS: runtime.GOOS, Setup: installState(),
 			Interfaces: a.interfaces(), Peers: a.peerList(), Recent: a.recent.snapshot(), Test: a.snapshotTest()}
 		for i := range st.Peers {
 			st.Peers[i].Version, st.Peers[i].Update = a.peerUpdateInfo(st.Peers[i].Addr)
@@ -159,6 +160,15 @@ func (a *App) startUI(port int) (string, error) {
 			os.Exit(0)
 		}()
 		return nil
+	}))
+	mux.HandleFunc("/api/install", a.post(func(body map[string]string) error {
+		return a.install(body["desktop"] == "1")
+	}))
+	mux.HandleFunc("/api/shortcut", a.post(func(body map[string]string) error {
+		if body["where"] == "desktop" {
+			return setup.AddToDesktop()
+		}
+		return setup.AddToTools()
 	}))
 	mux.HandleFunc("/api/update", a.post(func(map[string]string) error {
 		return a.startUpdate("", "requested on this computer")

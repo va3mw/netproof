@@ -26,11 +26,20 @@ func (a *App) swapAndRestart(exe, newPath string) error {
 		_ = os.Rename(old, exe) // put it back
 		return err
 	}
+	if err := a.continueAs(exe); err != nil {
+		_ = os.Rename(exe, newPath)
+		_ = os.Rename(old, exe)
+		return err
+	}
+	return nil
+}
+
+// continueAs starts exe in this console window in place of this copy. It only
+// returns if exe could not be started.
+func (a *App) continueAs(exe string) error {
 	cmd := exec.Command(exe, restartArgs()...)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 	if err := cmd.Start(); err != nil {
-		_ = os.Rename(exe, newPath)
-		_ = os.Rename(old, exe)
 		return err
 	}
 	// Ctrl+C and closing the window reach the new copy too; let it handle

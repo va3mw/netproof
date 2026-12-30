@@ -20,8 +20,8 @@ import (
 )
 
 // appVersion is a variable so a build can set it:
-// go build -ldflags "-X main.appVersion=1.7.5"
-var appVersion = "1.7.5"
+// go build -ldflags "-X main.appVersion=1.7.6"
+var appVersion = "1.7.6"
 
 const (
 	appName     = "NetProof"

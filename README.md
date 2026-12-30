@@ -41,6 +41,11 @@ Get the file for each computer from
 | Debian, Ubuntu or other Linux PC | `netproof-linux-amd64` |
 | Raspberry Pi (64-bit OS) or other ARM Linux | `netproof-linux-arm64` |
 
+On Windows, **Install NetProof on this computer** at the bottom of the page is optional. It copies
+NetProof to `%LOCALAPPDATA%\Programs\NetProof` (no administrator rights, and it can still update
+itself) and adds it to **VA3MW Tools** in the Start menu. To remove it, quit NetProof and delete that
+folder and the shortcuts.
+
 On Linux you can download it straight from the terminal:
 
 ```bash
@@ -238,6 +243,8 @@ of that key: copies in the field only trust releases signed with it.
 
 ## What's new
 
+- **1.7.6**: on Windows, **Install NetProof on this computer** at the bottom of the page can copy it to your
+  programs folder, add it to VA3MW Tools in the Start menu and make a desktop shortcut.
 - **1.7.5**: results, fixes and the Ask an AI prompt use general terms (real-time audio, VoIP,
   streaming), so they suit anyone with real-time audio or VoIP problems. When ham radio software
   is running on either computer (Windows and Linux; the far end reports its own), they use radio
